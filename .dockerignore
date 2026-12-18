@@ -20,6 +20,7 @@ obj/
 
 # Tauri native build output
 src-tauri/target/
+src/BikeTracking.Frontend/src-tauri/target/
 
 # Git metadata
 .git/
@@ -32,13 +33,18 @@ Thumbs.db
 .codevalid/ui/recording/
 .codevalid/ui/run-results/
 
-# Wrong lockfile: this is an npm repo (package-lock.json)
+# Wrong lockfiles: this is an npm repo (package-lock.json)
 pnpm-lock.yaml
 yarn.lock
 
 # Docker and env artifacts
-Dockerfile*
-.dockerignore
 *.log*
 .env*
 coverage/
+
+# .NET build artifacts
+*.suo
+*.user
+.vs/
+bin/
+obj/
