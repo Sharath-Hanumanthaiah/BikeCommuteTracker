@@ -11,10 +11,14 @@
 #          A 3-digit expected-status (with or without a body) is asserted: a different status
 #          fails the test via cv_fail. Omit it to assert on $CV_HTTP_STATUS yourself.
 # cv_http  <METHOD> <url> <http_status>          (legacy: marker only, right after your own curl)
+# cv_run   <command> [args...]                   runs a command that executes the application's own code (a
+#          script, a scheduled job, a worker, a CLI it ships), prints CV_RUN|<command>, sets CV_RUN_STATUS and
+#          returns the command's status
 # cv_fail  "<expected X got Y>" $LINENO           (prints marker, exits 1)
 cv_step() { printf 'CV_STEP|%s|%s|line=%s\n' "${1:-}" "${2:-}" "${3:-}"; }
 cv_prereq() { printf 'CV_PREREQ|%s|line=%s\n' "${1:-}" "${2:-}"; }
 cv_fail() { printf 'CV_ASSERT_FAIL|%s|line=%s\n' "${1:-}" "${2:-}"; exit 1; }
+cv_run() { printf 'CV_RUN|%s\n' "$*"; CV_RUN_STATUS=0; "$@" || CV_RUN_STATUS=$?; return $CV_RUN_STATUS; }
 _cv_is_int() { case "${1:-}" in ''|*[!0-9]*) return 1 ;; *) return 0 ;; esac; }
 _cv_now_ms() {
   _cv_n=${EPOCHREALTIME:-}
